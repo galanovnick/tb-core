@@ -1,0 +1,16 @@
+[package]
+name = "game-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Deployable server: turn-core plus the games it hosts."
+
+[dependencies]
+anyhow.workspace = true
+dotenvy.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+turn-server = { path = "../../crates/server" }
+turn-game-chaos = { path = "../../games/chaos" }
+turn-game-tictactoe = { path = "../../games/tictactoe" }

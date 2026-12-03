@@ -1,0 +1,45 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev-server",
+      "runtimeExecutable": "/Users/nikolaygalanov/.cargo/bin/cargo",
+      "runtimeArgs": [
+        "run",
+        "-p",
+        "turn-server",
+        "--example",
+        "dev_server"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8000",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "web"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "game-server",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "PATH=/Users/nikolaygalanov/.cargo/bin:/usr/bin:/bin",
+        "BIND_ADDR=127.0.0.1:3001",
+        "DATABASE_URL=sqlite::memory:",
+        "/Users/nikolaygalanov/.cargo/bin/cargo",
+        "run",
+        "-p",
+        "game-server"
+      ],
+      "port": 3001
+    }
+  ]
+}

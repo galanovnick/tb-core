@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>turn-core playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="playground.css">
+  <script type="module" src="playground.js"></script>
+</head>
+<body>
+  <header class="container top">
+    <hgroup>
+      <h1>turn-core playground</h1>
+      <p>Game-agnostic test bench for <code>turn-client.js</code>. Each browser tab is a separate player.</p>
+    </hgroup>
+    <button id="theme" class="outline secondary" type="button" aria-label="Toggle dark mode">Dark</button>
+  </header>
+
+  <main class="container">
+    <article>
+      <header><strong>Room</strong></header>
+      <div class="grid">
+        <label>Server URL
+          <input id="server-url" type="url" value="http://localhost:3000">
+        </label>
+        <label>Game
+          <select id="game"><option value="">Load games first</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <button id="load-games" class="secondary" type="button">Load games</button>
+        <button id="create-room" type="button">Create room</button>
+      </div>
+      <div class="grid">
+        <label>Room code
+          <input id="room-id" autocomplete="off" placeholder="K7QM2X">
+        </label>
+        <label>Your name
+          <input id="name" maxlength="24" placeholder="Ada">
+        </label>
+      </div>
+      <div class="row">
+        <button id="join" type="button">Join</button>
+        <button id="close" class="secondary" type="button" disabled>Disconnect</button>
+        <button id="new-seat" class="outline secondary" type="button">Forget seat</button>
+      </div>
+      <p>Status: <strong id="status">idle</strong> <span id="me"></span></p>
+    </article>
+
+    <div class="grid">
+      <article>
+        <header><strong>Players</strong></header>
+        <table class="striped">
+          <thead><tr><th>Seat</th><th>Name</th><th></th></tr></thead>
+          <tbody id="players"></tbody>
+        </table>
+        <div class="row">
+          <button id="start" type="button" disabled>Start game</button>
+          <button id="leave" class="contrast outline" type="button" disabled>Leave</button>
+        </div>
+      </article>
+
+      <article>
+        <header><strong>Action</strong></header>
+        <label>Payload (JSON)
+          <textarea id="payload" rows="3">{ "add": 2 }</textarea>
+        </label>
+        <button id="act" type="button" disabled>Send action</button>
+        <p id="outcome" class="outcome" hidden></p>
+      </article>
+    </div>
+
+    <div class="grid">
+      <article>
+        <header><strong>Your view</strong></header>
+        <pre id="view">No game state yet.</pre>
+      </article>
+      <article>
+        <header><strong>Log</strong></header>
+        <ol id="log" class="log" reversed></ol>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

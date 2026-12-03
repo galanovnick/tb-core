@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-tac-toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="container top">
+    <h1>Tic-tac-toe</h1>
+    <button id="theme" class="outline secondary" type="button" aria-label="Toggle dark mode">Dark</button>
+  </header>
+
+  <main class="container">
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <section id="lobby">
+      <article>
+        <label>Your name
+          <input id="name" maxlength="24" autocomplete="nickname" placeholder="Ada" required>
+        </label>
+        <div class="grid">
+          <div>
+            <h2>New game</h2>
+            <label>Turn timer
+              <select id="timer">
+                <option value="">Off</option>
+                <option value="10">10 seconds</option>
+                <option value="30" selected>30 seconds</option>
+                <option value="60">1 minute</option>
+              </select>
+            </label>
+            <button id="create" type="button">Create game</button>
+          </div>
+          <div>
+            <h2>Join a game</h2>
+            <label>Room code
+              <input id="room-code" autocomplete="off" placeholder="K7QM2X" maxlength="6">
+            </label>
+            <button id="join" class="secondary" type="button">Join</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="match" hidden>
+      <article>
+        <header class="match-header">
+          <div>
+            Room <strong id="room-label"></strong>
+            <small id="timer-label"></small>
+          </div>
+          <button id="copy-link" class="outline secondary" type="button">Copy invite link</button>
+        </header>
+
+        <ul id="players" class="players"></ul>
+        <p id="status" class="status" aria-live="polite"></p>
+        <progress id="clock" value="0" max="1" hidden></progress>
+
+        <div id="board" class="board" role="grid" aria-label="Board"></div>
+
+        <footer class="match-footer">
+          <button id="leave" class="outline contrast" type="button">Leave</button>
+          <button id="new-game" type="button" hidden>New game</button>
+        </footer>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[package]
+name = "turn-game-tictactoe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Tic-tac-toe for turn-core, with an optional per-turn timer."
+
+[dependencies]
+serde.workspace = true
+turn-core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

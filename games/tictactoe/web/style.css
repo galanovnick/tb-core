@@ -1,0 +1,145 @@
+:root {
+  --pico-font-family: "Inter", system-ui, -apple-system, sans-serif;
+  --x-color: #2563eb;
+  --o-color: #db2777;
+}
+
+[data-theme="dark"] {
+  --x-color: #60a5fa;
+  --o-color: #f472b6;
+}
+
+main.container,
+header.container {
+  max-width: 34rem;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.top button {
+  width: auto;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-del-color);
+  color: #fff;
+}
+
+.match-header,
+.match-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.match-header button,
+.match-footer button {
+  width: auto;
+  margin: 0;
+}
+
+.match-header small {
+  display: block;
+  color: var(--pico-muted-color);
+}
+
+.players {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+
+.players li {
+  list-style: none;
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid transparent;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-sectioning-background-color);
+}
+
+.players li.active {
+  border-color: var(--pico-primary-border);
+}
+
+.players li.gone {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.players .mark {
+  font-weight: 700;
+  margin-right: 0.4rem;
+}
+
+.mark-X { color: var(--x-color); }
+.mark-O { color: var(--o-color); }
+
+.status {
+  min-height: 1.5em;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+progress {
+  margin-bottom: 1rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  aspect-ratio: 1;
+  max-width: 22rem;
+  margin: 0 auto 1.5rem;
+}
+
+.board button {
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  font-size: clamp(2rem, 12vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  background: var(--pico-form-element-background-color);
+  border: 1px solid var(--pico-form-element-border-color);
+}
+
+.board button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.board button.mark-X { color: var(--x-color); }
+.board button.mark-O { color: var(--o-color); }
+
+.board button.win {
+  background: var(--pico-primary-focus);
+  border-color: var(--pico-primary-border);
+}
+
+.board.waiting {
+  opacity: 0.75;
+}

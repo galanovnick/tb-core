@@ -1,0 +1,21 @@
+{
+  "name": "turn-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency-free browser client for the turn-core game server.",
+  "type": "module",
+  "main": "turn-client.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "test:e2e": "node --test e2e/*.e2e.js",
+    "typecheck": "tsc -p .",
+    "check": "npm run typecheck && npm test && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

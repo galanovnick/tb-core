@@ -1,0 +1,14 @@
+[package]
+name = "turn-game-chaos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Word Chaos for turn-core: a party game of building and sabotaging a shared word."
+
+[dependencies]
+rand.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+turn-core.workspace = true

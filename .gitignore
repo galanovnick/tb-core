@@ -1,0 +1,32 @@
+# Rust build output
+/target/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# SQLite databases (the server's default is turn_core.db)
+*.db
+*.db-wal
+*.db-shm
+
+# Web client
+node_modules/
+web/pkg/
+
+# Python tooling (games/chaos/tools)
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+
+# Logs
+*.log
+
+# Editors and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
